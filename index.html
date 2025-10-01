@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>📇 Directorio | Base de Datos Local</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Fondos decorativos (verde/amarillo) sobre fondo blanco -->
+    <div class="bg-accents">
+        <span class="blob blob-1"></span>
+        <span class="blob blob-2"></span>
+        <span class="blob blob-3"></span>
+    </div>
+
+    <main class="wrapper">
+        <header class="glass header">
+            <h1 class="title">📇 Directorio en <span class="highlight">Base de Datos Local</span> <span
+                    class="shine">✨</span></h1>
+            <p class="subtitle">Guarda, edita y elimina contactos con IndexedDB 💾</p>
+        </header>
+
+        <section class="glass card">
+            <h2 class="section-title">🧩 Formulario</h2>
+            <form id="formDirectorio" class="form-grid" autocomplete="off">
+                <div class="input-group">
+                    <label for="nombreUsuario">👤 Nombre</label>
+                    <input id="nombreUsuario" name="nombreUsuario" type="text" placeholder="Ej. Ana Marín" required />
+                </div>
+                <div class="input-group">
+                    <label for="numeroTel">📱 Teléfono</label>
+                    <input id="numeroTel" name="numeroTel" type="tel" placeholder="Ej. 8888-8888" required />
+                </div>
+                <div class="input-group">
+                    <label for="ciudad">🏙️ Ciudad</label>
+                    <input id="ciudad" name="ciudad" type="text" placeholder="Ej. Limón" required />
+                </div>
+                <div class="form-actions">
+                    <button id="btnGuardar" class="btn primary" type="submit">➕ Agregar Usuario</button>
+                    <button class="btn ghost" type="reset">🧹 Limpiar</button>
+                </div>
+            </form>
+        </section>
+
+        <section class="glass card">
+            <div class="table-toolbar">
+                <h2 class="section-title">📜 Lista de Usuarios</h2>
+                <span id="contador" class="badge">0</span>
+            </div>
+
+            <div class="table-wrap">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Nombre</th>
+                            <th>Teléfono</th>
+                            <th>Ciudad</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <!-- Usamos el mismo id que tu script original esperaba: "lista" -->
+                    <tbody id="lista"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <footer class="footer glass">
+            Clase Directorio con funciones JavaScript y almacenamiento de datos local.
+        </footer>
+    </main>
+
+    <!-- Toast / Notificaciones -->
+    <div id="toast" class="toast" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="idb.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
